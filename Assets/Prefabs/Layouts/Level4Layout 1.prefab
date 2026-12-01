@@ -106,6 +106,7 @@ GameObject:
   - component: {fileID: 5308790811943381932}
   - component: {fileID: 721509582751558295}
   - component: {fileID: 2313524476984026789}
+  - component: {fileID: 939586808853946571}
   m_Layer: 0
   m_Name: Wisp
   m_TagString: Untagged
@@ -227,6 +228,20 @@ MonoBehaviour:
   obstacleMask:
     serializedVersion: 2
     m_Bits: 64
+--- !u!114 &939586808853946571
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2430349846182236212}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4037c5c9403e4924f890e1e2d340830a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  flashColor: {r: 1, g: 1, b: 1, a: 1}
+  duration: 0.12
 --- !u!1 &2563496279787418395
 GameObject:
   m_ObjectHideFlags: 0
@@ -373,6 +388,7 @@ GameObject:
   - component: {fileID: 8807127149118738273}
   - component: {fileID: 8878006509288418195}
   - component: {fileID: 6353654923292113886}
+  - component: {fileID: 7361463333085018941}
   m_Layer: 0
   m_Name: Boar
   m_TagString: Untagged
@@ -495,6 +511,20 @@ MonoBehaviour:
   playerMask:
     serializedVersion: 2
     m_Bits: 128
+--- !u!114 &7361463333085018941
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2760179895947255113}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4037c5c9403e4924f890e1e2d340830a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  flashColor: {r: 1, g: 1, b: 1, a: 1}
+  duration: 0.12
 --- !u!1 &2935907331265186463
 GameObject:
   m_ObjectHideFlags: 0
@@ -571,6 +601,7 @@ GameObject:
   - component: {fileID: 7399028861518082572}
   - component: {fileID: 8640952139441802082}
   - component: {fileID: 8909779491895795159}
+  - component: {fileID: 5137203727433771142}
   m_Layer: 0
   m_Name: Beetle
   m_TagString: Untagged
@@ -769,6 +800,20 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.84, y: 0.72}
   m_EdgeRadius: 0
+--- !u!114 &5137203727433771142
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4067967654775149252}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4037c5c9403e4924f890e1e2d340830a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  flashColor: {r: 1, g: 1, b: 1, a: 1}
+  duration: 0.12
 --- !u!1 &5253553981655552615
 GameObject:
   m_ObjectHideFlags: 0

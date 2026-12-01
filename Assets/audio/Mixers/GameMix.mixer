@@ -13,7 +13,7 @@ AudioMixerSnapshotController:
     1bce71844e5472b4b885f97df220fca9: 0
     588f0025e271fee4787e8c104fbc80dc: 0
     842261c7270284541b49b6ee376255bf: -6
-    4e6bf66990def4342a6bab6d1c43b083: 0
+    4e6bf66990def4342a6bab6d1c43b083: 1.4306194
     e031bcfa06192234b895a48b7ee46ba0: 800
     e5dd09fe10b3c3e4793a84009d8fe018: 0
   m_TransitionOverrides: {}
@@ -100,7 +100,7 @@ AudioMixerController:
   m_StartSnapshot: {fileID: 24500006}
   m_SuspendThreshold: -80
   m_EnableSuspend: 1
-  m_UpdateMode: 0
+  m_UpdateMode: 1
   m_ExposedParameters:
   - guid: 4e6bf66990def4342a6bab6d1c43b083
     name: MusicVol
@@ -115,7 +115,7 @@ AudioMixerController:
     - 1555e85262e583e4a9f367ebda31983c
     name: View
   m_CurrentViewIndex: 0
-  m_TargetSnapshot: {fileID: -6753748187434524994}
+  m_TargetSnapshot: {fileID: 24500006}
 --- !u!243 &24300002
 AudioMixerGroupController:
   m_ObjectHideFlags: 0
@@ -164,8 +164,8 @@ AudioMixerSnapshotController:
   m_FloatValues:
     1bce71844e5472b4b885f97df220fca9: 0
     588f0025e271fee4787e8c104fbc80dc: 0
-    842261c7270284541b49b6ee376255bf: 0
-    4e6bf66990def4342a6bab6d1c43b083: 0
+    842261c7270284541b49b6ee376255bf: -4.560346
+    4e6bf66990def4342a6bab6d1c43b083: -15.117717
     e031bcfa06192234b895a48b7ee46ba0: 22000
     e5dd09fe10b3c3e4793a84009d8fe018: 0
   m_TransitionOverrides: {}

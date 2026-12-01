@@ -95,6 +95,7 @@ public class Player2D : MonoBehaviour
     {
         if (other.CompareTag("Coin"))
         {
+            JuiceManager.Pickup(other.transform.position, new Color(1f, 0.85f, 0.2f));
             Destroy(other.gameObject);
             coins++;
             MusicManager.Instance.PlayPickup();
@@ -126,6 +127,7 @@ public class Player2D : MonoBehaviour
                     return;
                 }
                 MusicManager.Instance.PlayWin();
+                JuiceManager.Win(other.transform.position);
                 levelCompleted = true;
 
                 // Calculate the time spent on this level

@@ -51,6 +51,7 @@ GameObject:
   - component: {fileID: 7483649385728294310}
   - component: {fileID: 5599810968871986298}
   - component: {fileID: 364326374986669922}
+  - component: {fileID: 34678319751180499}
   m_Layer: 0
   m_Name: boss
   m_TagString: Enemy
@@ -227,6 +228,20 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &34678319751180499
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1941816071357534173}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4037c5c9403e4924f890e1e2d340830a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  flashColor: {r: 1, g: 1, b: 1, a: 1}
+  duration: 0.12
 --- !u!1 &2545244972742338369
 GameObject:
   m_ObjectHideFlags: 0

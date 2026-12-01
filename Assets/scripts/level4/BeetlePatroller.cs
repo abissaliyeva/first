@@ -131,7 +131,14 @@ public class BeetlePatroller : MonoBehaviour
     void TakeDamage(int dmg)
     {
         health -= dmg;
+        if (health > 0)
+        {
+            JuiceManager.EnemyHit(transform.position);
+            var flash = GetComponent<HitFlash>();
+            if (flash) flash.Flash();
+        }
         if (health <= 0) {
+            JuiceManager.Death(transform.position);
             anim.SetTrigger("Die");
             GetComponent<Collider2D>().enabled = false;
             Destroy(gameObject, 1f);
