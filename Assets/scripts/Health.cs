@@ -24,7 +24,7 @@ public class Health : MonoBehaviour
         invincible = true;
         for (int i = 0; i < 10; i++)
         {
-            sr.enabled = !sr.enabled;               // blink
+            sr.enabled = !sr.enabled;
             yield return new WaitForSeconds(0.2f);
         }
         sr.enabled = true;
@@ -40,9 +40,14 @@ public class Health : MonoBehaviour
 
         if (hp <= 0)
         {
+            JuiceManager.Death(transform.position);
             StartCoroutine(DieAndRestart());
             return;             
         }
+
+        JuiceManager.Hit(transform.position);
+        var flash = GetComponent<HitFlash>();
+        if (flash) flash.Flash();
 
         StartCoroutine(Invincibility());
     }
@@ -52,6 +57,7 @@ public class Health : MonoBehaviour
         hp += amount;
         healthText.text = "Health: " + hp;
         MusicManager.Instance.PlayHeal();
+        JuiceManager.Pickup(transform.position, new Color(0.3f, 1f, 0.4f));
     }
 
     void GameOver()

@@ -107,6 +107,11 @@ public class BoarCharger : MonoBehaviour
             dashDir = facing;
         }
         if (next == State.Dash) { dashStartX = transform.position.x; hasHit = false; }
+        if (next == State.Stunned)
+        {
+            JuiceManager.Shake(0.15f, 0.15f);
+            JuiceManager.Land(transform.position);
+        }
 
         if (anim)
         {

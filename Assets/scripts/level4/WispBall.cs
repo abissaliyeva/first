@@ -38,6 +38,9 @@ public class WispBall : MonoBehaviour
     void Remove()
     {
         if (impactEffect) Instantiate(impactEffect, transform.position, Quaternion.identity);
+        JuiceManager.Spark(transform.position, new Color(0.5f, 0.9f, 1f));
         Destroy(gameObject);
     }
+
+    
 }

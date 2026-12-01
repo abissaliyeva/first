@@ -31,12 +31,16 @@ public class Boss : MonoBehaviour
     {
         hp = Mathf.Max(hp - dmg, 0);
         bar.SetValue((float)hp / maxHp);
+        JuiceManager.EnemyHit(transform.position);
+        var flash = GetComponent<HitFlash>();
+        if (flash) flash.Flash();
 
         if (hp <= 0) Die();
     }
 
     void Die()
     {
+        JuiceManager.Death(transform.position);
         animator.SetBool("IsDead", true);
         exitAnimator.SetBool("bossDead", true);
         bar.gameObject.SetActive(false);

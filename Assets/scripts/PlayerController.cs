@@ -5,7 +5,7 @@ public class PlayerController : MonoBehaviour
 {
     public PlayerStats playerStats;
 
-    Rigidbody2D rb; Animator anim; SpriteRenderer sr;
+    Rigidbody2D rb; Animator anim; SpriteRenderer sr; Collider2D col;
     Vector2 move; 
     bool onGround;
 
@@ -20,6 +20,7 @@ public class PlayerController : MonoBehaviour
         sr = GetComponent<SpriteRenderer>();
         speed = playerStats.speed;
         jumpForce = playerStats.jumpForce;
+        col = GetComponent<Collider2D>();
     }
 
     // PlayerInput (Behavior: Send Messages) сам вызывает эти методы:
@@ -50,6 +51,7 @@ public class PlayerController : MonoBehaviour
             if (isJumping) {
                 isJumping = false;
                 MusicManager.Instance.PlayLand();
+                JuiceManager.Land(new Vector3(col.bounds.center.x, col.bounds.min.y, 0f));
             }
         }
         if (other.gameObject.CompareTag("Enemy"))
