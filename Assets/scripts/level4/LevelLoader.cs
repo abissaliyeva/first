@@ -57,10 +57,12 @@ public class LevelLoader : MonoBehaviour
     private void LoadLevel(LevelData data)
     {
         Debug.Log("Loading " + data.levelName);
+        Boss.Defeated = false;
 
+        GameObject layout = null;
         if (data.layoutPrefab != null)
         {
-            Instantiate(data.layoutPrefab);
+            layout = Instantiate(data.layoutPrefab);
         }
 
         if (player != null)
@@ -72,6 +74,7 @@ public class LevelLoader : MonoBehaviour
         {
             exitDoor.position = data.exitPosition;
         }
+        PlaceCamera(data);
 
         if (data.coinPrefab != null &&
             data.coinPositions != null)
@@ -102,6 +105,11 @@ public class LevelLoader : MonoBehaviour
             }
         }
 
+        if (data.goal == LevelGoal.DefeatBoss)
+        {
+            SetupBoss(data, layout);
+        }
+
         if (data.goal == LevelGoal.CollectCoins &&
             data.coinPositions != null &&
             data.coinsRequired != data.coinPositions.Length)
@@ -112,5 +120,71 @@ public class LevelLoader : MonoBehaviour
         }
 
         Debug.Log("Level loaded successfully!");
+    }
+
+    private void SetupBoss(LevelData data, GameObject layout)
+    {
+        Boss boss = layout != null ? layout.GetComponentInChildren<Boss>(true) : null;
+
+        if (boss == null && data.bossPrefab != null)
+        {
+            GameObject spawned = Instantiate(
+                data.bossPrefab,
+                data.bossSpawnPosition,
+                Quaternion.identity
+            );
+            boss = spawned.GetComponent<Boss>();
+        }
+        else if (boss != null && data.bossSpawnPosition != Vector3.zero)
+        {
+            boss.transform.position = data.bossSpawnPosition;
+        }
+
+        if (boss == null)
+        {
+            Debug.LogError(
+                "Goal is DefeatBoss but no Boss was found. Put a Boss in the layout prefab " +
+                "or assign Boss Prefab in " + data.name
+            );
+            return;
+        }
+
+        BossHealthBar bar = FindFirstObjectByType<BossHealthBar>(FindObjectsInactive.Include);
+
+        if (bar == null && data.bossHealthBarPrefab != null)
+        {
+            Canvas canvas = FindRootCanvas();
+            if (canvas != null)
+            {
+                bar = Instantiate(data.bossHealthBarPrefab, canvas.transform, false)
+                    .GetComponent<BossHealthBar>();
+            }
+        }
+
+        if (bar == null)
+        {
+            Debug.LogWarning("No boss health bar. Assign Boss Health Bar Prefab in " + data.name);
+        }
+
+        Animator exitAnimator = exitDoor != null ? exitDoor.GetComponent<Animator>() : null;
+
+        boss.Setup(bar, exitAnimator);
+    }
+
+    private static Canvas FindRootCanvas()
+    {
+        foreach (Canvas c in FindObjectsByType<Canvas>(FindObjectsSortMode.None))
+        {
+            if (c.isRootCanvas) return c;
+        }
+        return null;
+    }
+
+    private void PlaceCamera(LevelData data)
+    {
+        if (data.cameraPosition == Vector3.zero) return;
+
+        Camera cam = Camera.main;
+        if (cam != null) cam.transform.position = data.cameraPosition;
     }
 }

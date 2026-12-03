@@ -22,6 +22,7 @@ public class Player2D : MonoBehaviour
 
     private bool onGround;
     private bool levelCompleted = false;
+    private bool bossUiUpdated = false;
     private bool isJumping = false;
     private bool isFalling = false;
 
@@ -41,24 +42,32 @@ public class Player2D : MonoBehaviour
 
     void Start()
     {
-        StartCoroutine(ShowMessage("Collect all the coins to win! " + coins + " / " + coinsTotal));
         Time.timeScale = 1f;
 
         if (winPanel != null) winPanel.SetActive(false);
         if (messageText != null) messageText.gameObject.SetActive(false);
 
-        if(coinsText != null)
-        {
-            coinsTotal = GameObject.FindGameObjectsWithTag("Coin").Length;
-            coinsText.text = "Coins: 0 / " + coinsTotal;
-            Debug.Log("Total coins in scene: " + coinsTotal);
-        }
+        coinsTotal = GameObject.FindGameObjectsWithTag("Coin").Length;
+        LevelData level = LevelLoader.CurrentLevel; 
+        if (coinsTotal == 0 && level != null && level.goal == LevelGoal.CollectCoins)
+            coinsTotal = level.coinsRequired;
+        Debug.Log("Total coins needed: " + coinsTotal);
+
+        StartCoroutine(ShowMessage(IsBossLevel
+            ? "Defeat the boss to open the exit!"
+            : "Collect all the coins to win! " + coins + " / " + coinsTotal));
 
         UpdateUI();
     }
 
     void Update()
     {
+        if (IsBossLevel && Boss.Defeated && !bossUiUpdated)
+        {
+            bossUiUpdated = true;
+            UpdateUI();
+        }
+
         if(transform.position.y < 204.678)
         {
             if(!isFalling)
@@ -111,7 +120,7 @@ public class Player2D : MonoBehaviour
         
         if (other.CompareTag("Exit"))
         {
-            if (coins >= coinsTotal && !levelCompleted)
+            if (GoalReached() && !levelCompleted)
             {
                 LevelData level = LevelLoader.CurrentLevel;
 
@@ -130,13 +139,10 @@ public class Player2D : MonoBehaviour
                 JuiceManager.Win(other.transform.position);
                 levelCompleted = true;
 
-                // Calculate the time spent on this level
                 float elapsedTime = Time.timeSinceLevelLoad;
 
-                // Calculate earned stars from LevelData
                 int earnedStars = level.GetStars(elapsedTime);
 
-                // Save progress and unlock the next level
                 SaveManager.Instance.CompleteLevel(
                     level.levelNumber,
                     earnedStars,
@@ -153,7 +159,6 @@ public class Player2D : MonoBehaviour
                     SaveManager.Instance.Data.unlockedLevel
                 );
 
-                // Show victory screen
                 winPanel.SetActive(true);
                 Time.timeScale = 0f;
             }
@@ -162,8 +167,9 @@ public class Player2D : MonoBehaviour
                 StopAllCoroutines();
 
                 StartCoroutine(ShowMessage(
-                    "Collect all the coins! " +
-                    coins + " / " + coinsTotal
+                    IsBossLevel
+                        ? "Defeat the boss first!"
+                        : "Collect all the coins! " + coins + " / " + coinsTotal
                 ));
             }
         }
@@ -176,9 +182,22 @@ public class Player2D : MonoBehaviour
         }
     }
 
+    bool IsBossLevel =>
+        LevelLoader.CurrentLevel != null &&
+        LevelLoader.CurrentLevel.goal == LevelGoal.DefeatBoss;
+
+    bool GoalReached()
+    {
+        return IsBossLevel ? Boss.Defeated : coins >= coinsTotal;
+    }
+
     void UpdateUI()
     {
-        if (coinsText != null) coinsText.text = "Coins: " + coins + " / " + coinsTotal;
+        if (coinsText == null) return;
+
+        coinsText.text = IsBossLevel
+            ? (Boss.Defeated ? "Boss defeated!" : "Defeat the boss!")
+            : "Coins: " + coins + " / " + coinsTotal;
     }
 
     IEnumerator ShowMessage(string text)

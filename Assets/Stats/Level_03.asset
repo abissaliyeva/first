@@ -12,16 +12,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b4d65a682f33fb84b9d1e658510f5803, type: 3}
   m_Name: Level_03
   m_EditorClassIdentifier: 
-  levelNumber: 1
-  levelName: Level 1
-  goal: 0
+  levelNumber: 3
+  levelName: Level 3
+  goal: 3
   layoutPrefab: {fileID: 1411022617078068925, guid: 0b8f550cb46dd394893dcfdaf16c0027, type: 3}
   playerSpawnPosition: {x: 405.368, y: 205.78, z: 0}
   exitPosition: {x: 410.344, y: 205.831, z: 0}
+  cameraPosition: {x: 407.8586, y: 206.39, z: -2.13}
   coinPrefab: {fileID: 0}
   coinPositions: []
   coinsRequired: 0
   enemies: []
+  bossPrefab: {fileID: 2520875434515584990, guid: 43bbfdf4be339fe4595bdf9466b4bb3b, type: 3}
+  bossSpawnPosition: {x: 409.225, y: 206.002, z: 0}
+  bossHealthBarPrefab: {fileID: 5503201974520001, guid: 409cc975206a4547a4b2d6f5452814ea, type: 3}
   timeLimit: 120
   threeStarGoal: 30
   twoStarGoal: 60
