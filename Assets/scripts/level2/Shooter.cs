@@ -3,7 +3,7 @@ using UnityEngine;
 public class Shooter : MonoBehaviour
 {
     public PlayerStats PlayerStats;
-    private GameObject bulletPrefab;
+    [SerializeField] private GameObject bulletPrefab;
     
     private float cooldown = 0.3f;
     public AudioClip audioClip;
@@ -20,6 +20,12 @@ public class Shooter : MonoBehaviour
 
     public void Shoot()
     {
+            if (bulletPrefab == null)
+            {
+                Debug.LogError("Shooter on " + name + ": Bullet Prefab is not assigned", this);
+                return;
+            }
+
             nextShot = Time.time + cooldown;
             audioSource.PlayOneShot(audioClip);
             

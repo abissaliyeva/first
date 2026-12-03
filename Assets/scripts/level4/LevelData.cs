@@ -4,7 +4,8 @@ public enum LevelGoal
 {
     CollectCoins,
     ReachExit,
-    DefeatEnemies
+    DefeatEnemies,
+    DefeatBoss
 }
 
 [System.Serializable]
@@ -28,6 +29,7 @@ public class LevelData : ScriptableObject
     public GameObject layoutPrefab;
     public Vector3 playerSpawnPosition;
     public Vector3 exitPosition;
+    public Vector3 cameraPosition;
 
     [Header("Coins")]
     public GameObject coinPrefab;
@@ -36,6 +38,10 @@ public class LevelData : ScriptableObject
 
     [Header("Enemies")]
     public EnemySpawn[] enemies;
+
+    public GameObject bossPrefab;
+    public Vector3 bossSpawnPosition;
+    public GameObject bossHealthBarPrefab;
 
     [Header("Time")]
     public float timeLimit = 120f;

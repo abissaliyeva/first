@@ -2,19 +2,37 @@ using UnityEngine;
 
 public class Boss : MonoBehaviour
 {
+    public static bool Defeated;
+
     public BossStats bossStats;
-    
+
     public int hp;
     public BossHealthBar bar;
     public Animator exitAnimator;
     public Animator animator;
 
     private int maxHp = 20;
+    private bool dead;
+
+    void Awake()
+    {
+        Defeated = false;
+    }
+
+    public void Setup(BossHealthBar healthBar, Animator exit)
+    {
+        if (healthBar)
+        {
+            bar = healthBar;
+            bar.gameObject.SetActive(true);
+        }
+        if (exit) exitAnimator = exit;
+    }
 
     void Start()
     {
         hp = maxHp;
-        bar.SetValue(1f);
+        if (bar) bar.SetValue(1f);
         Debug.Log("Boss HP: " + hp);
     }
 
@@ -30,7 +48,7 @@ public class Boss : MonoBehaviour
     public void TakeDamage(int dmg)
     {
         hp = Mathf.Max(hp - dmg, 0);
-        bar.SetValue((float)hp / maxHp);
+        if (bar) bar.SetValue((float)hp / maxHp);
         JuiceManager.EnemyHit(transform.position);
         var flash = GetComponent<HitFlash>();
         if (flash) flash.Flash();
@@ -40,10 +58,18 @@ public class Boss : MonoBehaviour
 
     void Die()
     {
+        if (dead) return;
+        dead = true;
+        Defeated = true;
+
         JuiceManager.Death(transform.position);
-        animator.SetBool("IsDead", true);
-        exitAnimator.SetBool("bossDead", true);
-        bar.gameObject.SetActive(false);
+        if (animator) animator.SetBool("IsDead", true);
+        if (exitAnimator)
+        {
+            exitAnimator.SetBool("bossDead", true);
+            exitAnimator.SetBool("coinCollected", true);
+        }
+        if (bar) bar.gameObject.SetActive(false);
         Destroy(gameObject, 1f);
     }
 }

@@ -11,8 +11,11 @@ public class MovingPlatform : MonoBehaviour
     void Start()
     {
         start = transform.position;
-        offset = platformStats.offset;
-        speed = platformStats.speed;
+        if (platformStats)
+        {
+            offset = platformStats.offset;
+            speed = platformStats.speed;
+        }
     }
 
     void FixedUpdate()

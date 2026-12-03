@@ -5,7 +5,15 @@ using UnityEngine.UI;
 public class MenuButtons : MonoBehaviour
 {
     public void Play(){
-        SceneManager.LoadScene("Level1");
+        int currentLevelIndex = GameSession.levelIndex;
+        if (currentLevelIndex < LevelLoader.LevelCount)
+        {
+            SceneManager.LoadScene(currentLevelIndex + 1);
+        }
+        else
+        {
+            Debug.LogWarning("No more levels to load. Current level index: " + currentLevelIndex);
+        }
     }
 
     public void Quit()
@@ -18,7 +26,7 @@ public class MenuButtons : MonoBehaviour
 
         #endif
     }
-    public GameObject settingsPanel;   // inside the class, next to the methods
+    public GameObject settingsPanel;
 
     public void Settings()
     {
@@ -31,7 +39,7 @@ public class MenuButtons : MonoBehaviour
         settingsPanel.SetActive(false);
     }
     
-    public AudioSource bgSound;    // inside the class
+    public AudioSource bgSound;
 
     public void SetVolume(float value)
     {

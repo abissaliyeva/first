@@ -616,6 +616,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   PlayerStats: {fileID: 11400000, guid: ad1128ebcb7de464b9b714c57d8bbcb4, type: 2}
   audioClip: {fileID: 8300000, guid: 27a3e9bc636ee4c4ca3739938bda8350, type: 3}
+  bulletPrefab: {fileID: 7438065493145429194, guid: 9ab58b9ccbcbf6c47ba5aec8fbbbfba7, type: 3}
 --- !u!114 &271931359
 MonoBehaviour:
   m_ObjectHideFlags: 0

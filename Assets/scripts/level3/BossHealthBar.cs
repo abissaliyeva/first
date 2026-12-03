@@ -10,6 +10,10 @@ public class BossHealthBar : MonoBehaviour
 
     public void SetValue(float percent)
     {
+        if (!img) img = GetComponent<Image>();
+        if (stages == null || stages.Length == 0) return;
+
+        percent = Mathf.Clamp01(percent);
         int index = Mathf.RoundToInt((1f - percent) * (stages.Length - 1));
         img.sprite = stages[index];
     }
