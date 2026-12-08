@@ -11,12 +11,14 @@ public class Boss : MonoBehaviour
     public Animator exitAnimator;
     public Animator animator;
 
-    private int maxHp = 20;
+    private int maxHp;
     private bool dead;
 
     void Awake()
     {
         Defeated = false;
+        if (!bossStats) { Debug.LogError("Boss: assign BossStats.", this); maxHp = 1; return; }
+        maxHp = bossStats.maxHp;
     }
 
     public void Setup(BossHealthBar healthBar, Animator exit)
@@ -40,7 +42,7 @@ public class Boss : MonoBehaviour
     {
         if (other.CompareTag("Bullet"))
         {
-            TakeDamage(2);
+            TakeDamage(bossStats ? bossStats.bulletDamage : 1);
             Destroy(other.gameObject);
         }
     }
@@ -63,6 +65,7 @@ public class Boss : MonoBehaviour
         Defeated = true;
 
         JuiceManager.Death(transform.position);
+        MusicManager.Instance.PlayDeath();
         if (animator) animator.SetBool("IsDead", true);
         if (exitAnimator)
         {

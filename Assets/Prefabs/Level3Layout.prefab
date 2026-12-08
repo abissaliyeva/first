@@ -187,7 +187,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f67e639e9026f0419bdbda57c466b57, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  bossStats: {fileID: 0}
+  bossStats: {fileID: 11400000, guid: c2800454aca137d419b358974c0674c0, type: 2}
   hp: 0
   bar: {fileID: 0}
   exitAnimator: {fileID: 0}
@@ -204,7 +204,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aecc705c896a5f74c9ac2bc04d0ba111, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  bossStats: {fileID: 0}
+  bossStats: {fileID: 11400000, guid: c2800454aca137d419b358974c0674c0, type: 2}
   bulletPrefab: {fileID: 5499562103606488556, guid: 4f46ded648be4574db23ce7cd2a8c9b7, type: 3}
 --- !u!95 &364326374986669922
 Animator:

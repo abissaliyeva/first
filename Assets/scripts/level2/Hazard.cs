@@ -2,6 +2,8 @@ using UnityEngine;
 
 public class Hazard : MonoBehaviour
 {
+    [SerializeField] protected int damage = 1;
+
     void OnCollisionEnter2D(Collision2D c)
     {
         if (!c.gameObject.CompareTag("Player")) return;
@@ -12,7 +14,7 @@ public class Hazard : MonoBehaviour
     // virtual = наследник МОЖЕТ переопределить (в Java так по умолчанию)
     protected virtual void OnHitPlayer(Health player)
     {
-        player.TakeDamage(1);
+        player.TakeDamage(damage);
     }
 }
 

@@ -5,7 +5,7 @@ public class Shooter : MonoBehaviour
     public PlayerStats PlayerStats;
     [SerializeField] private GameObject bulletPrefab;
     
-    private float cooldown = 0.3f;
+    private float cooldown;
     public AudioClip audioClip;
     float nextShot;
     private AudioSource audioSource;
@@ -20,6 +20,7 @@ public class Shooter : MonoBehaviour
 
     public void Shoot()
     {
+            if (Time.time < nextShot) return;   // cooldown from PlayerStats
             if (bulletPrefab == null)
             {
                 Debug.LogError("Shooter on " + name + ": Bullet Prefab is not assigned", this);
@@ -27,7 +28,7 @@ public class Shooter : MonoBehaviour
             }
 
             nextShot = Time.time + cooldown;
-            audioSource.PlayOneShot(audioClip);
+            if (audioSource && audioClip) audioSource.PlayOneShot(audioClip);
             
             Quaternion rot = sr.flipX ? Quaternion.Euler(0, 0, 180) : Quaternion.identity;
             Instantiate(bulletPrefab, transform.position, rot);

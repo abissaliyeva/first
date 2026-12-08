@@ -12,24 +12,12 @@ public class BeetlePatroller : MonoBehaviour
     [SerializeField] LayerMask obstacleMask;
     [SerializeField] LayerMask playerMask;
 
-    private float viewRange = 4.5f;
-    private float fov = 90f;
-    private float sightInterval = 0.1f;
-
-    private float patrolSpeed = 1.4f; 
-    private float chaseSpeed = 2.0f; 
-    private float leashExtra = 1.5f; 
-    private float loseTime = 2f;
-
-    private float attackRange = 0.9f;
-    private float attackHeight = 0.8f;
-    private float windup = 0.5f; 
-    private float recovery = 0.4f;
-    private float cooldown = 1.0f;
-    private float hitReach = 0.7f;
-    private float hitRadius = 0.6f;
-    private int damage = 1;
-    private int health = 1;
+    // All tuning values come from BeetleStats.asset (loaded in Awake).
+    private float viewRange, fov, sightInterval;
+    private float patrolSpeed, chaseSpeed, leashExtra, loseTime;
+    private float attackRange, attackHeight, windup, recovery, cooldown;
+    private float hitReach, hitRadius;
+    private int damage, health;
 
     State state;
     float timer; 
@@ -46,6 +34,29 @@ public class BeetlePatroller : MonoBehaviour
 
     void Awake()
     {
+        if (!beetleStats)
+        {
+            Debug.LogError("BeetlePatroller on " + name + ": assign BeetleStats.", this);
+            enabled = false;
+            return;
+        }
+        viewRange = beetleStats.viewRange;
+        fov = beetleStats.fov;
+        sightInterval = beetleStats.sightInterval;
+        patrolSpeed = beetleStats.patrolSpeed;
+        chaseSpeed = beetleStats.chaseSpeed;
+        leashExtra = beetleStats.leashExtra;
+        loseTime = beetleStats.loseTime;
+        attackRange = beetleStats.attackRange;
+        attackHeight = beetleStats.attackHeight;
+        windup = beetleStats.windup;
+        recovery = beetleStats.recovery;
+        cooldown = beetleStats.cooldown;
+        hitReach = beetleStats.hitReach;
+        hitRadius = beetleStats.hitRadius;
+        damage = beetleStats.damage;
+        health = beetleStats.health;
+
         if (!player) player = GameObject.FindGameObjectWithTag("Player"); 
         facing = transform.localScale.x < 0 ? -1 : 1;
 
@@ -107,6 +118,7 @@ public class BeetlePatroller : MonoBehaviour
         state = next;
         timer = 0f;
         if (next == State.Chase) unseenTime = 0f;
+        if (next == State.Windup) MusicManager.Instance.PlayEnemyWindup();
         if (anim) anim.SetTrigger(next == State.Windup ? "Chase" : next.ToString());
     }
 
@@ -115,7 +127,6 @@ public class BeetlePatroller : MonoBehaviour
         nextAttackTime = Time.time + cooldown;
         Vector2 center = (Vector2)transform.position + new Vector2(facing * hitReach, 0.4f);
         Collider2D hit = Physics2D.OverlapCircle(center, hitRadius, playerMask);
-        Debug.Log("Strike, hit: " + (hit ? hit.name : "nothing"));
         if (hit && hit.GetComponentInParent<Health>() is Health target) target.TakeDamage(damage);
     }
 
@@ -124,6 +135,7 @@ public class BeetlePatroller : MonoBehaviour
         if (other.CompareTag("Bullet"))
         {
             TakeDamage(1);
+            MusicManager.Instance.PlayDeath();
             Destroy(other.gameObject);
         }
     }
@@ -139,7 +151,8 @@ public class BeetlePatroller : MonoBehaviour
         }
         if (health <= 0) {
             JuiceManager.Death(transform.position);
-            anim.SetTrigger("Die");
+            MusicManager.EnemyDeath();
+            if (anim) anim.SetTrigger("Die");
             GetComponent<Collider2D>().enabled = false;
             Destroy(gameObject, 1f);
         }

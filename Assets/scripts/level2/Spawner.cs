@@ -3,13 +3,15 @@ using UnityEngine;
 public class Spawner : MonoBehaviour
 {
     public Hazard[] prefabs; 
+    [SerializeField] float firstDelay = 1f;
+    [SerializeField] float interval = 0.5f;
     Camera cam;
 
     void Start()
     {
         cam = Camera.main;
         // (что вызвать, через сколько первый раз, интервал)
-        InvokeRepeating(nameof(Spawn), 1f, 0.5f);
+        InvokeRepeating(nameof(Spawn), firstDelay, interval);
     }
 
     void Spawn()

@@ -31,6 +31,7 @@ public class MusicManager : MonoBehaviour
     [SerializeField] private AudioClip click;
     [SerializeField] private AudioClip death;
     [SerializeField] private AudioClip win;
+    [SerializeField] private AudioClip lose;
 
     private AudioSource activeMusic;
     private Coroutine crossfadeRoutine;
@@ -214,6 +215,11 @@ public class MusicManager : MonoBehaviour
         sfxSource.PlayOneShot(clip, volume);
     }
 
+    // Safe static shortcuts: scripts can call these without null checks.
+    public static void EnemyWindup() { if (Instance != null) Instance.PlayEnemyWindup(); }
+    public static void EnemyFire()   { if (Instance != null) Instance.PlayEnemyFire(); }
+    public static void EnemyDeath()  { if (Instance != null) Instance.PlayDeath(); }
+
     public void PlayJump() => PlayEffect(jump);
     public void PlayLand() => PlayEffect(land, 0.6f);
     public void PlayHit() => PlayEffect(hit);
@@ -223,6 +229,6 @@ public class MusicManager : MonoBehaviour
     public void PlayEnemyFire() => PlayEffect(enemyFire);
     public void PlayDeath() => PlayEffect(death);
     public void PlayClick() => PlayEffect(click);
-    public void PlayLose() => PlayEffect(death);
+    public void PlayLose() => PlayEffect(lose != null ? lose : death);
     public void PlayWin() => PlayEffect(win);
 }

@@ -10,19 +10,11 @@ public class BoarCharger : MonoBehaviour
     [SerializeField] LayerMask obstacleMask;
     [SerializeField] LayerMask playerMask;
 
-    private float viewRange;
-    private float fov;
-    private float sightInterval;
-
-    private float windup;
-    private float dashSpeed;
-    private float maxDashDistance = 7f;
-    private float wallCheck = 0.9f; 
-    private float stun = 1f;
-    private float hitRadius = 0.8f;
-    private int damage = 1;
-
-    private float returnSpeed = 1.6f;
+    // All tuning values come from BoarStats.asset (loaded in Awake).
+    private float viewRange, fov, sightInterval;
+    private float windup, dashSpeed, maxDashDistance, wallCheck;
+    private float stun, hitRadius, returnSpeed;
+    private int damage;
 
     State state;
     float timer;
@@ -39,6 +31,24 @@ public class BoarCharger : MonoBehaviour
 
     void Awake()
     {
+        if (!boarStats)
+        {
+            Debug.LogError("BoarCharger on " + name + ": assign BoarStats.", this);
+            enabled = false;
+            return;
+        }
+        viewRange = boarStats.viewRange;
+        fov = boarStats.fov;
+        sightInterval = boarStats.sightInterval;
+        windup = boarStats.windup;
+        dashSpeed = boarStats.dashSpeed;
+        maxDashDistance = boarStats.maxDashDistance;
+        wallCheck = boarStats.wallCheck;
+        stun = boarStats.stun;
+        hitRadius = boarStats.hitRadius;
+        damage = boarStats.damage;
+        returnSpeed = boarStats.returnSpeed;
+
         if (!player) player = GameObject.FindGameObjectWithTag("Player");
         facing = transform.localScale.x < 0 ? -1 : 1;
         homeX = transform.position.x;
@@ -105,6 +115,7 @@ public class BoarCharger : MonoBehaviour
         {
             Face(player.transform.position.x - transform.position.x);
             dashDir = facing;
+            MusicManager.Instance.PlayEnemyWindup();
         }
         if (next == State.Dash) { dashStartX = transform.position.x; hasHit = false; }
         if (next == State.Stunned)

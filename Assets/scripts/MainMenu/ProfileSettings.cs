@@ -6,12 +6,23 @@ using TMPro;
 public class ProfileSettings : MonoBehaviour
 {
     public Slider volumeSlider;
+    public Slider sfxSlider;   // assigned by Tools > Apply Game Fixes
     public AudioSource bgSound;
 
     // pull everything saved back out on start
     void Start()
     {
-        volumeSlider.value = PlayerPrefs.GetFloat("Volume", 1f);
+        float saved = 1f;
+        if (SaveManager.Instance != null && SaveManager.Instance.Data != null)
+            saved = SaveManager.Instance.Data.musicVolume;
+        volumeSlider.SetValueWithoutNotify(saved);
+        if (sfxSlider != null)
+        {
+            float sfx = 1f;
+            if (SaveManager.Instance != null && SaveManager.Instance.Data != null)
+                sfx = SaveManager.Instance.Data.sfxVolume;
+            sfxSlider.SetValueWithoutNotify(sfx);
+        }
     }
 
     // the name input field
@@ -44,6 +55,6 @@ public class ProfileSettings : MonoBehaviour
     public void ResetAll()
     {
         PlayerPrefs.DeleteAll();
-        SceneManager.LoadScene("Main menu");
+        SceneManager.LoadScene(0);
     }
 }

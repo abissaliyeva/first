@@ -17,11 +17,11 @@ public class WispShooter : MonoBehaviour
     private float sightInterval;
 
     private float aimTime;
-    private float fireTime = 0.15f; 
-    private float cooldown = 1.5f;
-    private float shotSpeed = 3.75f;
-    private int damage = 1;
-    private float warningWidth = 0.1f;
+    private float fireTime;
+    private float cooldown;
+    private float shotSpeed;
+    private int damage;
+    private float warningWidth;
 
     State state;
     float timer;
@@ -34,6 +34,12 @@ public class WispShooter : MonoBehaviour
 
     void Awake()
     {
+        if (!wispStats)
+        {
+            Debug.LogError("WispShooter on " + name + ": assign WispStats.", this);
+            enabled = false;
+            return;
+        }
         if (!player) player = GameObject.FindGameObjectWithTag("Player");
         if (laser) {
             laser.SetActive(false);
@@ -91,6 +97,7 @@ public class WispShooter : MonoBehaviour
         state = next;
         timer = 0f;
         if (laser) laser.SetActive(next == State.Aim);
+        if (next == State.Aim) MusicManager.Instance.PlayEnemyWindup();
         if (anim) anim.SetTrigger(next.ToString());
     }
 
@@ -98,6 +105,7 @@ public class WispShooter : MonoBehaviour
     {
         WispBall ball = Instantiate(ballPrefab, MuzzlePos, Quaternion.identity);
         ball.Init(Facing, shotSpeed, damage, obstacleMask);
+        MusicManager.EnemyFire();
         JuiceManager.Spark(MuzzlePos, new Color(0.5f, 0.9f, 1f));      // muzzle flash
         var flash = GetComponent<HitFlash>();
         if (flash) flash.Flash();   

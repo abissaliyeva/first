@@ -3,9 +3,11 @@ using UnityEngine;
 public class Bomb : Hazard
 {
     public Animator animator;
+    [SerializeField] float fuseTime = 2f;
+    [SerializeField] int bombDamage = 2;
     void Start()
     {
-        Invoke(nameof(Explode), 2f);   // один отложенный вызов
+        Invoke(nameof(Explode), fuseTime);   // один отложенный вызов
     }
 
     void Explode()
@@ -14,5 +16,5 @@ public class Bomb : Hazard
         Destroy(gameObject, 1f);
     }
 
-    protected override void OnHitPlayer(Health p) { p.TakeDamage(2); }
+    protected override void OnHitPlayer(Health p) { p.TakeDamage(bombDamage); }
 }

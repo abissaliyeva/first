@@ -8,7 +8,7 @@ public class Health : MonoBehaviour
     public PlayerStats playerStats;
     
     public TextMeshProUGUI healthText; 
-    private int hp = 3;
+    private int hp;
 
     bool invincible;
     SpriteRenderer sr;
@@ -16,16 +16,24 @@ public class Health : MonoBehaviour
     void Awake()
     {
         sr = GetComponent<SpriteRenderer>();
+        if (!playerStats)
+        {
+            var p2d = GetComponent<Player2D>();
+            if (p2d) playerStats = p2d.playerStats;
+        }
+        if (!playerStats)
+            Debug.LogError("Health: assign PlayerStats.", this);
+        hp = playerStats ? playerStats.hp : 1;
         healthText.text = "Health: " + hp;
     }
 
     IEnumerator Invincibility()
     {
         invincible = true;
-        for (int i = 0; i < 10; i++)
+        for (int i = 0; i < playerStats.invincibleBlinks; i++)
         {
             sr.enabled = !sr.enabled;
-            yield return new WaitForSeconds(0.2f);
+            yield return new WaitForSeconds(playerStats.blinkInterval);
         }
         sr.enabled = true;
         invincible = false;
@@ -69,7 +77,7 @@ public class Health : MonoBehaviour
     private IEnumerator DieAndRestart()
     {
         MusicManager.Instance.PlayLose();
-        yield return new WaitForSecondsRealtime(0.8f);
+        yield return new WaitForSecondsRealtime(playerStats.deathRestartDelay);
         GameOver();
     }
 }

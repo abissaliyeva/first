@@ -23,12 +23,15 @@ public class PlayerController : MonoBehaviour
         col = GetComponent<Collider2D>();
     }
 
-    // PlayerInput (Behavior: Send Messages) сам вызывает эти методы:
     public void OnMove(InputValue value) { move = value.Get<Vector2>(); }
 
     public void OnJump()
     {
-        if (onGround) rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
+        if (onGround)
+        {
+            rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
+            MusicManager.Instance.PlayJump();
+        }
         onGround = false;
         isJumping = true;
         anim.SetBool("IsJump", true);
