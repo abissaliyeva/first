@@ -1,4 +1,3 @@
-
 using UnityEngine;
 
 public static class GameSession
@@ -63,6 +62,7 @@ public class LevelLoader : MonoBehaviour
         if (data.layoutPrefab != null)
         {
             layout = Instantiate(data.layoutPrefab);
+            SetupBackgrounds(layout);
         }
 
         if (player != null)
@@ -180,11 +180,35 @@ public class LevelLoader : MonoBehaviour
         return null;
     }
 
+    private static void SetupBackgrounds(GameObject layout)
+    {
+        foreach (SpriteRenderer sr in layout.GetComponentsInChildren<SpriteRenderer>(true))
+        {
+            if (sr.gameObject.name != "bg") continue;
+
+            sr.sortingOrder = -100;
+            if (sr.GetComponent<BackgroundFill>() == null)
+                sr.gameObject.AddComponent<BackgroundFill>();
+        }
+    }
+
     private void PlaceCamera(LevelData data)
     {
-        if (data.cameraPosition == Vector3.zero) return;
-
         Camera cam = Camera.main;
-        if (cam != null) cam.transform.position = data.cameraPosition;
+        if (cam == null)
+        {
+            Debug.LogError("No camera with the MainCamera tag found!");
+            return;
+        }
+
+        if (data.cameraPosition != Vector3.zero)
+        {
+            Vector3 p = cam.transform.position;
+            cam.transform.position = new Vector3(data.cameraPosition.x, data.cameraPosition.y, p.z);
+        }
+
+        CameraFit fit = cam.GetComponent<CameraFit>();
+        if (fit == null) fit = cam.gameObject.AddComponent<CameraFit>();
+        fit.Fit();
     }
 }

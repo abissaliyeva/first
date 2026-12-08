@@ -15,16 +15,16 @@ MonoBehaviour:
   viewRange: 4.5
   fov: 90
   sightInterval: 0.1
-  patrolSpeed: 1.4
-  chaseSpeed: 2
+  patrolSpeed: 0.4
+  chaseSpeed: 1
   leashExtra: 1.5
   loseTime: 2
   attackRange: 0.9
   attackHeight: 0.8
-  windup: 0.5
+  windup: 0.3
   recovery: 0.4
   cooldown: 1
-  hitReach: 0.7
-  hitRadius: 0.6
+  hitReach: 0.4
+  hitRadius: 0.4
   damage: 1
   health: 1

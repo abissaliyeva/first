@@ -686,6 +686,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3836657916280893945}
   - component: {fileID: 5263527522535992220}
+  - component: {fileID: 8384858008227559921}
   m_Layer: 0
   m_Name: bg
   m_TagString: Untagged
@@ -763,6 +764,19 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &8384858008227559921
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5554237186929350526}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 29032560f80586343841c61bea140ae8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  margin: 1.1
 --- !u!1 &8470831220009509379
 GameObject:
   m_ObjectHideFlags: 0
@@ -777,7 +791,7 @@ GameObject:
   - component: {fileID: 678171850734652215}
   m_Layer: 0
   m_Name: Square (3)
-  m_TagString: Untagged
+  m_TagString: Ground
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
