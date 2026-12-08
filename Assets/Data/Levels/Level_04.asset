@@ -18,6 +18,7 @@ MonoBehaviour:
   layoutPrefab: {fileID: 5679938462900252295, guid: 497772acc7e0aa14d8b65163b9306fd3, type: 3}
   playerSpawnPosition: {x: 405.631, y: 205.064, z: 0}
   exitPosition: {x: 408.608, y: 207.071, z: 0}
+  cameraPosition: {x: 407.8586, y: 206.0041, z: -2.975}
   coinPrefab: {fileID: 8025902050703587524, guid: e5552c9c4d6d3154c8959a9958099be3, type: 3}
   coinPositions:
   - {x: 406.215, y: 206.454, z: 0}
@@ -28,6 +29,10 @@ MonoBehaviour:
   - {x: 407.337, y: 206.646, z: 0}
   coinsRequired: 6
   enemies: []
+  bossPrefab: {fileID: 0}
+  bossSpawnPosition: {x: 0, y: 0, z: 0}
+  bossHealthBarPrefab: {fileID: 0}
+  killY: 204.678
   timeLimit: 120
   threeStarGoal: 30
   twoStarGoal: 60

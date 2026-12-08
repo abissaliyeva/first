@@ -190,10 +190,11 @@ MonoBehaviour:
   heal: {fileID: 8300000, guid: 792afa088a14a2943afb53602395d896, type: 3}
   coin: {fileID: 8300000, guid: 9bb1e87beb32f6d4ea7556aedd089a80, type: 3}
   enemyWindup: {fileID: 8300000, guid: 5735d295f1c22134787301f122db95b6, type: 3}
-  enemyFire: {fileID: 8300000, guid: e1f1cae0557a1c94eaff7a42bb496de9, type: 3}
+  enemyFire: {fileID: 8300000, guid: 90ba873aff6fb9144a8cce3253bf0723, type: 3}
   click: {fileID: 8300000, guid: 57e634966a703b0459079f2a439c4008, type: 3}
-  death: {fileID: 8300000, guid: 2afbdb409fc74de449572b97247dfc4e, type: 3}
+  death: {fileID: 8300000, guid: 1e620aed28d06924cb9cd7dea9d023fd, type: 3}
   win: {fileID: 8300000, guid: ef09dda995e038c489386ba5d21b6611, type: 3}
+  lose: {fileID: 8300000, guid: 746fbd16d5e794d419d3e919dd6861a5, type: 3}
 --- !u!1 &2286633843079467020
 GameObject:
   m_ObjectHideFlags: 0

@@ -3,10 +3,11 @@ using UnityEngine;
 public class SurvivalTimer : MonoBehaviour
 {
     public PlayerStats playerStats;
-    private float goal = 10f;
+    private float goal;
     
     public Animator animator;
     float t;
+    void Awake() { if (playerStats) goal = playerStats.goal; }
     public bool won;
     bool coinCollected = false;
 

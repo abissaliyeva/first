@@ -17,8 +17,7 @@ public class Player2D : MonoBehaviour
     public Animator portalAnimator;
     public GameObject settingsPanel;
 
-    private float speed = 7f;
-    private float jumpForce = 6f;
+    private float speed;
 
     private bool onGround;
     private bool levelCompleted = false;
@@ -68,13 +67,10 @@ public class Player2D : MonoBehaviour
             UpdateUI();
         }
 
-        if(transform.position.y < 204.678)
+        LevelData level = LevelLoader.CurrentLevel;
+        if (level != null && !isFalling && transform.position.y < level.killY)
         {
-            if(!isFalling)
-            {
-                StartCoroutine(DieAndRestart());
-            }
-            Restart();
+            StartCoroutine(DieAndRestart());
         }
     }
 
@@ -82,7 +78,7 @@ public class Player2D : MonoBehaviour
     {
         isFalling = true;
         MusicManager.Instance.PlayLose();
-        yield return new WaitForSecondsRealtime(0.8f);
+        yield return new WaitForSecondsRealtime(playerStats.deathRestartDelay);
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 
@@ -204,7 +200,7 @@ public class Player2D : MonoBehaviour
     {
         messageText.text = text;
         messageText.gameObject.SetActive(true);
-        yield return new WaitForSeconds(2f);
+        yield return new WaitForSeconds(playerStats.messageSeconds);
         messageText.gameObject.SetActive(false);
     }
 
@@ -278,12 +274,14 @@ public class Player2D : MonoBehaviour
     public void clickSettings()
     {
         Time.timeScale = 0f;
+        if (MusicManager.Instance != null) MusicManager.Instance.SetPaused(true); 
         settingsPanel.SetActive(true);
     }
 
     public void closeSettings()
     {
         Time.timeScale = 1f;
+        if (MusicManager.Instance != null) MusicManager.Instance.SetPaused(false);
         settingsPanel.SetActive(false);
     }
 

@@ -43,6 +43,9 @@ public class LevelData : ScriptableObject
     public Vector3 bossSpawnPosition;
     public GameObject bossHealthBarPrefab;
 
+    [Header("Rules")]
+    public float killY = 204.678f;   // player dies and the level restarts below this height
+
     [Header("Time")]
     public float timeLimit = 120f;
     public float threeStarGoal = 30f;

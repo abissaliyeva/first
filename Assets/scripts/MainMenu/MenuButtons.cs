@@ -1,19 +1,22 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using UnityEngine.UI;
 
 public class MenuButtons : MonoBehaviour
 {
-    public void Play(){
-        int currentLevelIndex = GameSession.levelIndex;
-        if (currentLevelIndex < LevelLoader.LevelCount)
+    // Play continues from the furthest unlocked level (from save.json).
+    public void Play()
+    {
+        int total = 1;
+        int unlocked = 1;
+        if (SaveManager.Instance != null)
         {
-            SceneManager.LoadScene(currentLevelIndex + 1);
+            total = SaveManager.Instance.TotalLevels;
+            unlocked = SaveManager.Instance.Data.unlockedLevel;
         }
-        else
-        {
-            Debug.LogWarning("No more levels to load. Current level index: " + currentLevelIndex);
-        }
+
+        GameSession.levelIndex = Mathf.Clamp(unlocked - 1, 0, total - 1);
+        Time.timeScale = 1f;
+        SceneManager.LoadScene("Game");
     }
 
     public void Quit()
@@ -26,11 +29,11 @@ public class MenuButtons : MonoBehaviour
 
         #endif
     }
+
     public GameObject settingsPanel;
 
     public void Settings()
     {
-        
         settingsPanel.SetActive(true);
     }
 
@@ -38,13 +41,18 @@ public class MenuButtons : MonoBehaviour
     {
         settingsPanel.SetActive(false);
     }
-    
-    public AudioSource bgSound;
 
+    // Slider (0..1) -> mixer in dB + saved in save.json.
     public void SetVolume(float value)
     {
-        bgSound.volume = value;
-        PlayerPrefs.SetFloat("Volume", value);
+        if (MusicManager.Instance != null)
+            MusicManager.Instance.SetMusicVolume(value);
+    }
+
+    public void SetSfxVolume(float value)
+    {
+        if (MusicManager.Instance != null)
+            MusicManager.Instance.SetSfxVolume(value);
     }
 
     public void OpenPanel(GameObject panel)

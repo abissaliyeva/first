@@ -10,6 +10,7 @@ public class SaveManager : MonoBehaviour
     [SerializeField] private int totalLevels = 3;
 
     public SaveData Data { get; private set; }
+    public int TotalLevels => totalLevels;
 
     private string SavePath =>
         Path.Combine(
@@ -55,7 +56,10 @@ public class SaveManager : MonoBehaviour
                 loaded.results == null ||
                 float.IsNaN(loaded.musicVolume) ||
                 loaded.musicVolume < 0f ||
-                loaded.musicVolume > 1f)
+                loaded.musicVolume > 1f ||
+                float.IsNaN(loaded.sfxVolume) ||
+                loaded.sfxVolume < 0f ||
+                loaded.sfxVolume > 1f)
             {
                 throw new Exception("Invalid save data");
             }

@@ -23,7 +23,6 @@ public class WispBall : MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D other)
     {
-        Debug.Log($"Ball touched {other.name}, layer {LayerMask.LayerToName(other.gameObject.layer)}");
         if (other.GetComponentInParent<Health>() is Health target)
         {
             target.TakeDamage(damage);

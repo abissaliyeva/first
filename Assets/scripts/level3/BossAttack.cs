@@ -1,40 +1,42 @@
 using UnityEngine;
+using System.Collections;
 
 public class BossAttack : MonoBehaviour
 {
     public BossStats bossStats;
     public GameObject bulletPrefab;
-    
-    private float distance = 0.4f;
 
-    void Start()
-    {
-        InvokeRepeating(nameof(Shoot), 1f, 3f);
-    }
+    void Start() { StartCoroutine(AttackLoop()); }
 
     void Shoot()
     {
-        int bulletCount;
         int hp = GetComponent<Boss>().hp;
+        int bulletCount = hp > bossStats.phase2Hp ? bossStats.bulletsPhase1 : bossStats.bulletsPhase2;
 
-        if (hp > 10)
-        {
-            bulletCount = 3;
-        }
-        else
-        {
-            bulletCount = 5;
-        }
+        MusicManager.EnemyFire();
 
         for (int i = 0; i < bulletCount; i++)
         {
-            float y = (i - (bulletCount - 1) / 2f) * distance;
+            float y = (i - (bulletCount - 1) / 2f) * bossStats.distance;
 
             Vector3 position = transform.position
-                + Vector3.left * 1.5f
+                + Vector3.left * bossStats.muzzleOffset
                 + Vector3.up * y;
 
             Instantiate(bulletPrefab, position, Quaternion.Euler(0, 0, 180));
+        }
+    }
+
+    IEnumerator AttackLoop()
+    {
+        yield return new WaitForSeconds(0.5f);
+        while (true)
+        {
+            MusicManager.Instance.PlayEnemyWindup();
+            yield return new WaitForSeconds(0.5f);
+            Shoot();
+            MusicManager.Instance.PlayEnemyFire();
+            yield return new WaitForSeconds(2.5f);
         }
     }
 }
