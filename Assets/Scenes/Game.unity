@@ -157,7 +157,7 @@ RectTransform:
   m_AnchorMin: {x: 1, y: 1}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: -150, y: -120}
-  m_SizeDelta: {x: 60, y: 60}
+  m_SizeDelta: {x: 120, y: 120}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &10740819
 MonoBehaviour:
@@ -1536,7 +1536,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 120}
-  m_SizeDelta: {x: 300, y: 80}
+  m_SizeDelta: {x: 300, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &423121080
 MonoBehaviour:
@@ -2409,8 +2409,8 @@ MonoBehaviour:
   levels:
   - {fileID: 11400000, guid: f699755462871b44ea2ff288953eb307, type: 2}
   - {fileID: 11400000, guid: 0537b54c6d33b324ba396653b211b1f2, type: 2}
-  - {fileID: 11400000, guid: 83742777dc854514db06be56f8098a28, type: 2}
   - {fileID: 11400000, guid: 2f6a99bd3f761c649b71eaa0d87c4f74, type: 2}
+  - {fileID: 11400000, guid: 83742777dc854514db06be56f8098a28, type: 2}
   player: {fileID: 271931355}
   exitDoor: {fileID: 1523453165}
 --- !u!4 &853218972
@@ -3998,7 +3998,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 300, y: 80}
+  m_SizeDelta: {x: 300, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1455908371
 MonoBehaviour:
@@ -4144,7 +4144,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: -120}
-  m_SizeDelta: {x: 300, y: 80}
+  m_SizeDelta: {x: 300, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1459323209
 MonoBehaviour:

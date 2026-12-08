@@ -13,13 +13,13 @@ MonoBehaviour:
   m_Name: BoarStats
   m_EditorClassIdentifier: 
   viewRange: 2
-  fov: 90
+  fov: 360
   sightInterval: 0.1
   windup: 1
-  dashSpeed: 5
+  dashSpeed: 3
   maxDashDistance: 4.5
   wallCheck: 0.2
   stun: 2
   hitRadius: 0.4
   damage: 1
-  returnSpeed: 1.6
+  returnSpeed: 0.4

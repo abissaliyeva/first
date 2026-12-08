@@ -322,6 +322,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7660598828528580140}
   - component: {fileID: 5825012038982390132}
+  - component: {fileID: 1745706217000063783}
   m_Layer: 0
   m_Name: bg
   m_TagString: Untagged
@@ -399,6 +400,19 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &1745706217000063783
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3161487945846410388}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 29032560f80586343841c61bea140ae8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  margin: 1.1
 --- !u!1 &3642037082597830152
 GameObject:
   m_ObjectHideFlags: 0
@@ -636,6 +650,8 @@ MonoBehaviour:
   - {fileID: 2013322775744726626, guid: 5a1bcf3055c7fd84bb985b080e7a3376, type: 3}
   - {fileID: 5013673783367343002, guid: 4d6afc1112a98db48a34914c408df2f2, type: 3}
   - {fileID: 391654874256740235, guid: 89083ce1be1ca7c498b94c8f0bbfc80b, type: 3}
+  firstDelay: 1
+  interval: 0.5
 --- !u!1 &5448957465116790752
 GameObject:
   m_ObjectHideFlags: 0
