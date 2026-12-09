@@ -26,3 +26,5 @@ Lines marked TODO are things only I can write (playtest, phone tests). Do not le
 
 ## Week 14
 2026-12-08  Started release sprint. Added keystore files to .gitignore before creating any key, because the repo is public.
+2026-12-08 Add AdsManager, Banner in menus only, Interstitial between levels, Game over panel + rewarded revive
+2026-12-08 Added privacy policy, added as page in github
