@@ -23,7 +23,7 @@ public class BossAttack : MonoBehaviour
                 + Vector3.left * bossStats.muzzleOffset
                 + Vector3.up * y;
 
-            Instantiate(bulletPrefab, position, Quaternion.Euler(0, 0, 180));
+            Pools.Spawn(bulletPrefab, position, Quaternion.Euler(0, 0, 180));
         }
     }
 

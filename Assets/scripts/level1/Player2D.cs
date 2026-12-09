@@ -53,8 +53,8 @@ public class Player2D : MonoBehaviour
         Debug.Log("Total coins needed: " + coinsTotal);
 
         StartCoroutine(ShowMessage(IsBossLevel
-            ? "Defeat the boss to open the exit!"
-            : "Collect all the coins to win! " + coins + " / " + coinsTotal));
+            ? Loc.T("boss_open")
+            : Loc.T("collect_win") + " " + coins + " / " + coinsTotal));
 
         UpdateUI();
     }
@@ -104,7 +104,7 @@ public class Player2D : MonoBehaviour
             Destroy(other.gameObject);
             coins++;
             MusicManager.Instance.PlayPickup();
-            coinsText.text = "Coins: " + coins + " / " + coinsTotal;
+            coinsText.text = Loc.T("coins") + ": " + coins + " / " + coinsTotal;
             if (coinsTotal > 0 && coins >= coinsTotal)
             {
                 coinCollected = true;
@@ -164,8 +164,8 @@ public class Player2D : MonoBehaviour
 
                 StartCoroutine(ShowMessage(
                     IsBossLevel
-                        ? "Defeat the boss first!"
-                        : "Collect all the coins! " + coins + " / " + coinsTotal
+                        ? Loc.T("boss_first")
+                        : Loc.T("collect_more") + " " + coins + " / " + coinsTotal
                 ));
             }
         }
@@ -191,9 +191,7 @@ public class Player2D : MonoBehaviour
     {
         if (coinsText == null) return;
 
-        coinsText.text = IsBossLevel
-            ? (Boss.Defeated ? "Boss defeated!" : "Defeat the boss!")
-            : "Coins: " + coins + " / " + coinsTotal;
+        coinsText.text = Loc.T("coins") + " " + coins + " / " + coinsTotal;
     }
 
     IEnumerator ShowMessage(string text)
@@ -263,6 +261,9 @@ public class Player2D : MonoBehaviour
         if (AdsManager.Instance != null) AdsManager.Instance.ShowInterstitial(load);
         else load();
     }
+
+    void OnEnable()  { Loc.Changed += UpdateUI; }
+    void OnDisable() { Loc.Changed -= UpdateUI; }
 
 
 

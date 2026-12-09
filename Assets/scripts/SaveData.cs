@@ -18,6 +18,7 @@ public class SaveData
     public int unlockedLevel = 1;
     public float musicVolume = 1f;
     public float sfxVolume = 1f;
+    public string language = "";
 
     public List<LevelResult> results = new();
 }

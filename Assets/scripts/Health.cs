@@ -33,7 +33,9 @@ public class Health : MonoBehaviour
         UpdateText();
     }
 
-    void UpdateText() { healthText.text = "Health: " + hp; }
+    void UpdateText() { healthText.text = Loc.T("health") + ": " + hp; }
+    void OnEnable()  { Loc.Changed += UpdateText; }
+    void OnDisable() { Loc.Changed -= UpdateText; }
 
     IEnumerator Invincibility()
     {

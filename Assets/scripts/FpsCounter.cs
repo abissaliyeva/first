@@ -29,8 +29,12 @@ public class FpsCounter : MonoBehaviour
         }
         float h = Screen.height * 0.07f;
         float w = Screen.width * 0.22f;
-        GUI.Label(new Rect(10, 10, w, h), "FPS " + Mathf.RoundToInt(fps), style);
-        if (GUI.Button(new Rect(10, 10 + h, w, h), "FX: " + (JuiceManager.Enabled ? "ON" : "OFF"), style))
+
+        float x = (Screen.width - w) / 2f;   // horizontal center
+        float y = 10;                        // top of the screen
+
+        GUI.Label(new Rect(x, y, w, h), "FPS " + Mathf.RoundToInt(fps), style);
+        if (GUI.Button(new Rect(x, y + h, w, h), "FX: " + (JuiceManager.Enabled ? "ON" : "OFF"), style))
             JuiceManager.SetEnabled(!JuiceManager.Enabled);
     }
 }

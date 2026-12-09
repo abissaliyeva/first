@@ -103,7 +103,7 @@ public class WispShooter : MonoBehaviour
 
     void Shoot()
     {
-        WispBall ball = Instantiate(ballPrefab, MuzzlePos, Quaternion.identity);
+        WispBall ball = Pools.Spawn(ballPrefab.gameObject, MuzzlePos, Quaternion.identity).GetComponent<WispBall>();
         ball.Init(Facing, shotSpeed, damage, obstacleMask);
         MusicManager.EnemyFire();
         JuiceManager.Spark(MuzzlePos, new Color(0.5f, 0.9f, 1f));      // muzzle flash

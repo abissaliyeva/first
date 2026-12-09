@@ -2,9 +2,20 @@ using UnityEngine;
 
 public class Bullet : MonoBehaviour
 {
-    void Start()
+    [SerializeField] float speed = 10f;
+    [SerializeField] float lifetime = 3f;
+    Rigidbody2D rb;
+
+    void Awake() { rb = GetComponent<Rigidbody2D>(); }
+
+    void OnEnable()
     {
-        GetComponent<Rigidbody2D>().linearVelocity = transform.right * 10f;
-        Destroy(gameObject, 3f);      // пуля сама умрёт через 3 секунды
+        rb.linearVelocity = transform.right * speed;
+        CancelInvoke();
+        Invoke(nameof(Despawn), lifetime);
     }
+
+    void OnDisable() { CancelInvoke(); }
+
+    void Despawn() { Pools.Despawn(gameObject); }
 }

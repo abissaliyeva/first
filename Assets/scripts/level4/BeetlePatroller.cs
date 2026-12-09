@@ -136,7 +136,7 @@ public class BeetlePatroller : MonoBehaviour
         {
             TakeDamage(1);
             MusicManager.Instance.PlayDeath();
-            Destroy(other.gameObject);
+            Pools.Despawn(other.gameObject);
         }
     }
 

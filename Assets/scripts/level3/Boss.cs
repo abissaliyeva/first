@@ -43,7 +43,7 @@ public class Boss : MonoBehaviour
         if (other.CompareTag("Bullet"))
         {
             TakeDamage(bossStats ? bossStats.bulletDamage : 1);
-            Destroy(other.gameObject);
+            Pools.Despawn(other.gameObject);
         }
     }
 
@@ -73,6 +73,5 @@ public class Boss : MonoBehaviour
             exitAnimator.SetBool("coinCollected", true);
         }
         if (bar) bar.gameObject.SetActive(false);
-        Destroy(gameObject, 1f);
     }
 }

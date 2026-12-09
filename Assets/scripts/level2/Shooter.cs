@@ -31,6 +31,6 @@ public class Shooter : MonoBehaviour
             if (audioSource && audioClip) audioSource.PlayOneShot(audioClip);
             
             Quaternion rot = sr.flipX ? Quaternion.Euler(0, 0, 180) : Quaternion.identity;
-            Instantiate(bulletPrefab, transform.position, rot);
+            Pools.Spawn(bulletPrefab, transform.position, rot);
     }
 }

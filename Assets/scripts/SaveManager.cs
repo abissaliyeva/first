@@ -196,6 +196,7 @@ public class SaveManager : MonoBehaviour
     public void ResetProgress()
     {
         Data = new SaveData();
+        Data.language = Loc.Lang;
         Save();
     }
 

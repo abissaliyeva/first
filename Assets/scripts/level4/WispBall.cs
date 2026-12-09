@@ -18,7 +18,8 @@ public class WispBall : MonoBehaviour
         rb.bodyType = RigidbodyType2D.Kinematic;
         rb.gravityScale = 0f;
         rb.linearVelocity = direction.normalized * speed;
-        Destroy(gameObject, lifetime);
+        CancelInvoke();
+        Invoke(nameof(Despawn), lifetime);
     }
 
     void OnTriggerEnter2D(Collider2D other)
@@ -41,5 +42,6 @@ public class WispBall : MonoBehaviour
         Destroy(gameObject);
     }
 
-    
+    void OnDisable() { CancelInvoke(); }
+    void Despawn() { Pools.Despawn(gameObject); }
 }
