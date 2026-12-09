@@ -1,7 +1,5 @@
 using UnityEngine;
 
-// Put this on a full-screen panel inside the Canvas.
-// All buttons and text go inside it, so nothing ends up under a notch.
 [RequireComponent(typeof(RectTransform))]
 
 public class SafeArea : MonoBehaviour
@@ -17,7 +15,6 @@ public class SafeArea : MonoBehaviour
 
     void Update()
     {
-        // re-apply if the screen changes (rotation, Device Simulator device switch)
         if (Screen.safeArea != lastSafeArea) Apply();
     }
 
@@ -28,7 +25,6 @@ public class SafeArea : MonoBehaviour
         Vector2 min = lastSafeArea.position;
         Vector2 max = lastSafeArea.position + lastSafeArea.size;
 
-        // convert pixels to 0..1 anchor values
         min.x /= Screen.width;  min.y /= Screen.height;
         max.x /= Screen.width;  max.y /= Screen.height;
 

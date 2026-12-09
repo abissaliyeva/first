@@ -253,13 +253,15 @@ public class Player2D : MonoBehaviour
 
         GameSession.levelIndex = nextIndex;
 
-        Time.timeScale = 1f;
+        string scene = SceneManager.GetActiveScene().name;
+        System.Action load = () =>
+        {
+            Time.timeScale = 1f;
+            SceneManager.LoadScene(scene);
+        };
 
-        Debug.Log("Loading Level " + (nextIndex + 1));
-
-        SceneManager.LoadScene(
-            SceneManager.GetActiveScene().name
-        );
+        if (AdsManager.Instance != null) AdsManager.Instance.ShowInterstitial(load);
+        else load();
     }
 
 

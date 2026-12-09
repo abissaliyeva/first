@@ -209,7 +209,7 @@ GameObject:
   - component: {fileID: 37768870}
   - component: {fileID: 37768874}
   m_Layer: 5
-  m_Name: Btn_Quit (1)
+  m_Name: Level2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1234,6 +1234,7 @@ GameObject:
   m_Component:
   - component: {fileID: 477280996}
   - component: {fileID: 477280997}
+  - component: {fileID: 477280998}
   m_Layer: 0
   m_Name: bg
   m_TagString: Untagged
@@ -1249,12 +1250,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 477280995}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -3.6536, y: 1.1797, z: 20}
-  m_LocalScale: {x: 6.303462, y: 3.276722, z: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 1, z: 20}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1804049131}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &477280997
 SpriteRenderer:
@@ -1299,7 +1300,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: -2116427437
   m_SortingLayer: -1
-  m_SortingOrder: 0
+  m_SortingOrder: -100
   m_Sprite: {fileID: 1452613225, guid: 5959711e047d3c04ab8497e48799bfd6, type: 3}
   m_Color: {r: 0.8301887, g: 0.81452477, b: 0.81452477, a: 1}
   m_FlipX: 0
@@ -1311,6 +1312,19 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &477280998
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 477280995}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 29032560f80586343841c61bea140ae8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  margin: 1.1
 --- !u!1 &487113855
 GameObject:
   m_ObjectHideFlags: 0
@@ -2382,7 +2396,7 @@ Camera:
   m_Enabled: 1
   serializedVersion: 2
   m_ClearFlags: 2
-  m_BackGroundColor: {r: 0, g: 0.83598137, b: 1, a: 0}
+  m_BackGroundColor: {r: 0, g: 0.75669163, b: 0.9481132, a: 1}
   m_projectionMatrixMode: 1
   m_GateFitMode: 2
   m_FOVAxisMode: 0
@@ -2450,8 +2464,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a22a145ff48c2ae47b647fce7acd7e60, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  targetHeight: 3.435
-  targetWidth: 6.107
+  visibleWidth: 6.5
+  minVisibleHeight: 2.5
   planeZ: 0
 --- !u!1 &1057448381
 GameObject:
@@ -3492,7 +3506,6 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 941455409}
-  - {fileID: 1804049131}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -3862,7 +3875,7 @@ Transform:
   m_GameObject: {fileID: 1406310417}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.126, y: -0.5, z: 0}
+  m_LocalPosition: {x: -0.126, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 0.31733063, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -4555,7 +4568,7 @@ Transform:
   m_GameObject: {fileID: 1516515197}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -1.855, y: -0.22, z: 0}
+  m_LocalPosition: {x: -1.855, y: 0, z: 0}
   m_LocalScale: {x: 0.247, y: 0.236417, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -4722,7 +4735,7 @@ GameObject:
   - component: {fileID: 1580085783}
   - component: {fileID: 1580085787}
   m_Layer: 5
-  m_Name: Btn_Quit (2)
+  m_Name: Level3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4930,6 +4943,51 @@ RectTransform:
   m_AnchoredPosition: {x: -5, y: 0}
   m_SizeDelta: {x: -20, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!1 &1665443972
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1665443974}
+  - component: {fileID: 1665443973}
+  m_Layer: 0
+  m_Name: AdsManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1665443973
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1665443972}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ff15218db6cd9a843a116f96fc99b23c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  interstitialCooldown: 180
+--- !u!4 &1665443974
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1665443972}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 407.799, y: 205.3407, z: -0.021400543}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1726566361
 GameObject:
   m_ObjectHideFlags: 0
@@ -5101,38 +5159,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1777426957}
   m_CullTransparentMesh: 1
---- !u!1 &1804049130
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1804049131}
-  m_Layer: 0
-  m_Name: background
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1804049131
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1804049130}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -1100, y: -536.99854, z: -22.250942}
-  m_LocalScale: {x: 2.7, y: 2.7, z: 2.7}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 477280996}
-  m_Father: {fileID: 1356287254}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1806957154
 GameObject:
   m_ObjectHideFlags: 0
@@ -5572,7 +5598,7 @@ GameObject:
   - component: {fileID: 1987871042}
   - component: {fileID: 1987871046}
   m_Layer: 5
-  m_Name: Btn_Quit (3)
+  m_Name: Level4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5859,7 +5885,7 @@ Transform:
   m_GameObject: {fileID: 2069181841}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1.86, y: -0.1, z: 0}
+  m_LocalPosition: {x: 1.86, y: 0.45, z: 0}
   m_LocalScale: {x: 0.25897598, y: 0.27594402, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -6263,3 +6289,5 @@ SceneRoots:
   - {fileID: 1751762494}
   - {fileID: 1263781868}
   - {fileID: 859786544}
+  - {fileID: 477280996}
+  - {fileID: 1665443974}

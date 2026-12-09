@@ -23,3 +23,6 @@ Lines marked TODO are things only I can write (playtest, phone tests). Do not le
 - 2026-12-01  JuiceManager: particles, shake, hit stop (restores time in OnDisable/OnDestroy), vignette pulse; SpriteHitFlash Shader Graph via MaterialPropertyBlock.
 - 2026-12-03  Shooter cooldown from PlayerStats was never enforced; now it is.
 - TODO  FPS on phone with all effects on, Profiler screenshot, anything I tuned (bloom / shake values).
+
+## Week 14
+2026-12-08  Started release sprint. Added keystore files to .gitignore before creating any key, because the repo is public.
